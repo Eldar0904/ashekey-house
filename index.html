@@ -1,0 +1,301 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#F8F5F0">
+<title>Ashekey House — демо</title>
+<link rel="icon" href="data:,">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600&family=Manrope:wght@400;500;600&display=swap">
+<style>
+body{margin:0;background:#F6F3EE}
+a{color:#17120F}a:hover{color:#6B4F33}
+button{font-family:inherit;cursor:pointer;touch-action:manipulation}
+button:focus-visible,a:focus-visible{outline:2px solid #A68A64;outline-offset:3px}
+.hero .hero-text a{color:#17120F}
+.arrow{position:absolute;top:50%;margin-top:-24px;width:48px;height:48px;border-radius:50%;border:0;background:rgba(246,240,232,.9);color:#17120F;font-size:18px}
+.hero-text{display:flex;flex-direction:column;justify-content:center;align-items:flex-start;gap:28px;padding:48px clamp(20px,3vw,56px)}
+.shot{display:block;overflow:hidden;aspect-ratio:4/5;background:#E9E4DD}
+.shot img{width:100%;height:100%;object-fit:cover;display:block}
+.card{display:flex;flex-direction:column;gap:6px;background:none;border:0;padding:0;text-align:left;color:#17120F}
+.card .zoom{display:block;width:100%;height:100%;transition:transform .3s ease-out}
+.card:hover .zoom{transform:scale(1.04)}
+.tile{display:flex;flex-direction:column;gap:12px;background:none;border:0;padding:0;text-align:left;color:#17120F}
+@media (prefers-reduced-motion:reduce){.card .zoom{transition:none}}
+
+html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
+.bar{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:8px;padding:6px 12px;position:sticky;top:0;z-index:5;background:#F8F5F0}
+.bar .mark{font-size:18px!important;letter-spacing:.12em!important}.bar .side{font-size:13px!important}
+.hero{display:grid;grid-template-columns:minmax(0,1fr);color:#F6F0E8}
+.hero img{width:100%;aspect-ratio:4/5;max-height:70svh;object-fit:cover;display:block;touch-action:pan-y}
+.hero-text{padding:28px 20px 36px;gap:18px}.hero-text h1{font-size:40px!important}
+.trio{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none}.trio .tile{flex:0 0 78%;scroll-snap-align:start}
+.cats{flex-wrap:nowrap!important;justify-content:flex-start!important;overflow-x:auto;gap:20px!important;margin-bottom:24px!important;scrollbar-width:none}.cats button{flex:none;white-space:nowrap}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px 10px}
+.card>span:nth-of-type(2){font-size:18px!important;line-height:1.2}
+.split,.pdp{display:grid;grid-template-columns:minmax(0,1fr)}
+#collections{scroll-margin-top:60px}
+@media (min-width:761px){
+.bar{gap:16px;padding:14px clamp(20px,4vw,56px)}.bar .mark{font-size:26px!important;letter-spacing:.24em!important}.bar .side{font-size:14px!important}
+.hero{grid-template-columns:minmax(0,1.65fr) minmax(0,1fr)}.hero img{height:680px;aspect-ratio:auto;max-height:none}
+.hero-text{padding:48px clamp(20px,3vw,56px);gap:28px}.hero-text h1{font-size:clamp(44px,4.5vw,72px)!important}
+.trio{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;overflow:visible}
+.cats{flex-wrap:wrap!important;justify-content:center!important;gap:4px 32px!important;margin-bottom:40px!important}
+.grid{grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:40px 16px}.card>span:nth-of-type(2){font-size:23px!important}
+.split{grid-template-columns:repeat(2,minmax(0,1fr))}.pdp{grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:clamp(24px,4vw,64px);align-items:start}
+}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<div id="app"></div>
+<template id="tpl"><div style="font-family: Manrope, system-ui, sans-serif; color: #1C1B1A; background: #F8F5F0; min-height: 100%">
+
+<header class="bar">
+<button class="side" onClick="{{ goCatalog }}" style="justify-self: start; min-height: 44px; padding: 0; background: none; border: 0; font-size: 14px; color: #17120F">Каталог</button>
+<button class="mark" onClick="{{ goHome }}" style="background: none; border: 0; padding: 0; min-height: 48px; font-family: 'Cormorant Garamond', serif; font-weight: 500; font-size: 26px; letter-spacing: .24em; color: #17120F; white-space: nowrap">ASHEKEY HOUSE</button>
+<button class="side" onClick="{{ goSet }}" style="justify-self: end; min-height: 44px; padding: 0; background: none; border: 0; font-size: 14px; color: #17120F">Мой сет · {{ setCount }}</button>
+</header>
+
+<sc-if value="{{ isHome }}" hint-placeholder-val="{{ true }}">
+<main>
+<section class="hero" aria-roledescription="карусель" aria-label="Образы" onMouseEnter="{{ holdOn }}" onMouseLeave="{{ holdOff }}" onFocus="{{ holdOn }}" onBlur="{{ holdOff }}" style="background: {{ slide.bg }}; transition: background-color .6s">
+<div style="position: relative; min-width: 0">
+<img aria-live="{{ live }}" src="{{ slide.img }}" alt="{{ slide.alt }}" style="object-position: {{ slide.pos }}">
+<button onClick="{{ togglePlay }}" aria-label="{{ playLabel }}" style="position: absolute; right: 12px; top: 8px; width: 44px; height: 44px; border-radius: 50%; border: 0; background: rgba(0,0,0,.55); color: #fff; font-size: 13px">{{ playIcon }}</button>
+<button class="arrow" onClick="{{ prevSlide }}" aria-label="Предыдущее фото" style="left: 12px">←</button>
+<button class="arrow" onClick="{{ nextSlide }}" aria-label="Следующее фото" style="right: 12px">→</button>
+<div style="position: absolute; left: 0; right: 0; bottom: 8px; display: flex; justify-content: center">
+<sc-for list="{{ dots }}" as="d" hint-placeholder-count="4">
+<button onClick="{{ d.pick }}" aria-label="{{ d.label }}" aria-pressed="{{ d.on }}" style="width: 44px; height: 44px; padding: 0 8px; background: none; border: 0"><span style="display: block; height: 3px; background: {{ d.color }}; box-shadow: 0 0 4px rgba(0,0,0,.5)"></span></button>
+</sc-for>
+</div>
+</div>
+<div class="hero-text">
+<h1 style="margin: 0; font-family: 'Cormorant Garamond', serif; font-weight: 500; font-size: clamp(44px, 4.5vw, 72px); line-height: 1.02">Украшения на каждый день</h1>
+<p style="margin: 0; max-width: 320px; line-height: 1.7; color: #D8CCBD">Кольца, серьги, подвески и браслеты.</p>
+<a href="#collections" onClick="{{ showAll }}" style="display: inline-flex; align-items: center; min-height: 52px; padding: 0 32px; background: #F6F0E8; border-radius: 2px; font-size: 14px; text-decoration: none">Смотреть украшения</a>
+</div>
+</section>
+
+<section aria-label="Подборки" style="max-width: 1320px; margin: 0 auto; padding: 72px clamp(16px, 4vw, 40px) 0">
+<h2 style="margin: 0 0 28px; font-family: 'Cormorant Garamond', serif; font-weight: 500; font-size: clamp(32px, 3.5vw, 44px)">Подборки</h2>
+<div class="trio">
+<sc-for list="{{ looks }}" as="l" hint-placeholder-count="3">
+<button class="tile" onClick="{{ l.pick }}">
+<span class="shot"><img src="{{ l.img }}" alt="{{ l.alt }}" style="object-position: {{ l.pos }}"></span>
+<span style="font-family: 'Cormorant Garamond', serif; font-weight: 500; font-size: 28px">{{ l.title }}</span>
+</button>
+</sc-for>
+</div>
+</section>
+
+<section id="collections" aria-label="Каталог" style="max-width: 1320px; margin: 0 auto; padding: 72px clamp(16px, 4vw, 40px)">
+<div class="cats" style="display: flex">
+<sc-for list="{{ cats }}" as="c" hint-placeholder-count="5">
+<button onClick="{{ c.pick }}" aria-pressed="{{ c.on }}" style="min-height: 44px; padding: 0 2px; background: none; border: 0; border-bottom: 1px solid {{ c.line }}; color: {{ c.fg }}; font-size: 15px">{{ c.label }}</button>
+</sc-for>
+</div>
+<div class="grid">
+<sc-for list="{{ products }}" as="p" hint-placeholder-count="4">
+<button class="card" onClick="{{ p.open }}">
+<span class="shot"><span class="zoom"><img src="{{ p.img }}" alt="{{ p.name }}" style="object-fit: {{ p.fit }}; background: #fff; object-position: {{ p.pos }}; transform: scale({{ p.scale }}); transform-origin: {{ p.origin }}"></span></span>
+<span style="font-family: 'Cormorant Garamond', serif; font-weight: 500; font-size: 23px; margin-top: 10px">{{ p.name }}</span>
+<span style="font-size: 14px">{{ p.price }}</span>
+</button>
+</sc-for>
+</div>
+</section>
+
+<section class="split" style="background: #E9E2D8">
+<div class="shot" style="aspect-ratio: 1"><img src="img/b_bench.jpg" alt="Руки ювелира за рабочим столом" style="object-position: 50% 50%"></div>
+<div style="display: flex; flex-direction: column; gap: 20px; padding: 56px clamp(24px, 6vw, 96px)">
+<h2 style="margin: 0; font-family: 'Cormorant Garamond', serif; font-weight: 500; font-size: clamp(34px, 4vw, 52px); line-height: 1.08">Сначала смотрит ювелир, потом вы</h2>
+<p style="margin: 0; max-width: 420px; line-height: 1.8; color: #574E46">Проба и камни проверяются до отправки. Доставка застрахована, а в Астане и Алматы украшение можно примерить при курьере.</p>
+</div>
+</section>
+
+<section aria-label="Бренд" style="max-width: 760px; margin: 0 auto; padding: 72px clamp(20px, 4vw, 40px); text-align: center">
+<h2 style="margin: 0 0 14px; font-family: 'Cormorant Garamond', serif; font-weight: 500; font-size: clamp(32px, 3.5vw, 44px)">Это демо-версия</h2>
+<p style="margin: 0; line-height: 1.8; color: #574E46">Так будет выглядеть Ashekey House. Мастерские, изделия и цены вымышленные, фотографии стоковые.</p>
+</section>
+</main>
+</sc-if>
+
+<sc-if value="{{ isProduct }}" hint-placeholder-val="{{ false }}">
+<main style="max-width: 1320px; margin: 0 auto; padding: 8px clamp(16px, 4vw, 40px) 72px">
+<button onClick="{{ goHome }}" style="min-height: 44px; background: none; border: 0; padding: 0; color: #6E6862; font-size: 14px">← На главную</button>
+<div class="pdp" style="padding-top: 12px">
+<div style="display: flex; flex-direction: column; gap: 12px">
+<div class="shot"><img src="{{ shotImg }}" alt="{{ cur.name }}" style="object-fit: {{ cur.fit }}; background: #fff; object-position: {{ shotPos }}; transform: scale({{ shotScale }}); transform-origin: {{ cur.origin }}"></div>
+<div style="display: flex; gap: 24px">
+<sc-for list="{{ views }}" as="v" hint-placeholder-count="2">
+<button onClick="{{ v.pick }}" aria-pressed="{{ v.on }}" style="min-height: 44px; padding: 0; background: none; border: 0; border-bottom: 1px solid {{ v.line }}; font-size: 14px; color: #17120F">{{ v.label }}</button>
+</sc-for>
+</div>
+</div>
+
+<div style="display: flex; flex-direction: column; gap: 22px">
+<span style="font-size: 13px; color: #4C6252">Проверка ювелиром перед отправкой</span>
+<div>
+<h1 style="margin: 0; font-family: 'Cormorant Garamond', serif; font-weight: 500; font-size: clamp(38px, 4.5vw, 52px); line-height: 1.05">{{ cur.name }}</h1>
+<p style="margin: 8px 0 0; color: #6E6862">{{ cur.maker }} · {{ cur.metal }}</p>
+</div>
+<div>
+<div style="font-size: 26px; font-weight: 600">{{ cur.price }}</div>
+<div style="font-size: 14px; color: #6E6862; margin-top: 4px">или от {{ cur.month }}/мес</div>
+</div>
+<sc-if value="{{ cur.ring }}" hint-placeholder-val="{{ true }}">
+<div style="display: flex; flex-direction: column; gap: 10px">
+<span style="font-size: 13px; color: #6E6862">Размер кольца: выбран {{ sizeLabel }}</span>
+<div style="display: flex; flex-wrap: wrap; gap: 8px">
+<sc-for list="{{ sizes }}" as="s" hint-placeholder-count="5">
+<button onClick="{{ s.pick }}" aria-pressed="{{ s.on }}" style="width: 52px; height: 48px; border-radius: 4px; border: 1px solid {{ s.border }}; background: {{ s.bg }}; color: {{ s.fg }}">{{ s.label }}</button>
+</sc-for>
+</div>
+<button onClick="{{ openCal }}" style="align-self: flex-start; min-height: 44px; padding: 0; background: none; border: 0; text-decoration: underline; color: #7A6244; font-size: 14px">Не знаете размер? Измерить по кольцу</button>
+</div>
+</sc-if>
+<div style="display: flex; flex-wrap: wrap; gap: 10px">
+<button onClick="{{ openBuy }}" style="flex: 1 1 200px; min-height: 52px; background: #1C1B1A; color: #F8F5F0; border: 0; border-radius: 2px; font-size: 15px">Оформить заказ</button>
+<button onClick="{{ openHint }}" style="flex: 1 1 160px; min-height: 52px; background: transparent; color: #1C1B1A; border: 1px solid #1C1B1A; border-radius: 2px; font-size: 15px">Отправить намёк</button>
+</div>
+
+<button onClick="{{ toggleSet }}" aria-pressed="{{ inSet }}" style="align-self: flex-start; min-height: 44px; padding: 0; background: none; border: 0; font-size: 14px; color: #17120F; text-decoration: underline">{{ setLabel }}</button>
+
+<sc-if value="{{ hinting }}" hint-placeholder-val="{{ false }}">
+<div style="background: #FFFFFF; border: 1px solid #EAE4DC; border-radius: 4px; padding: 20px; display: flex; flex-direction: column; gap: 8px">
+<strong style="font-family: 'Cormorant Garamond', serif; font-size: 24px">Кажется, это намёк</strong>
+<span style="font-size: 14px; line-height: 1.6">{{ hintText }}</span>
+<button onClick="{{ toggleWrap }}" aria-pressed="{{ wrap }}" style="align-self: flex-start; min-height: 44px; padding: 0; background: none; border: 0; font-size: 14px; color: #17120F">{{ wrapLabel }}</button>
+<span style="font-size: 13px; color: #6E6862">Так увидит получатель. В прототипе ссылка не создаётся.</span>
+</div>
+</sc-if>
+
+<p style="margin: 0; padding-top: 20px; border-top: 1px solid #EAE4DC; font-size: 13px; line-height: 1.7; color: #6E6862">Ювелир проверяет изделие до отправки. Доставка застрахована. Продавец получает оплату через 48–72 часа после того, как вы получили украшение.</p>
+</div>
+</div>
+<section aria-label="С этим носят" style="padding-top: 72px">
+<h2 style="margin: 0 0 24px; font-family: 'Cormorant Garamond', serif; font-weight: 500; font-size: 32px">С этим носят</h2>
+<div class="grid">
+<sc-for list="{{ related }}" as="p" hint-placeholder-count="3">
+<button class="card" onClick="{{ p.open }}">
+<span class="shot"><span class="zoom"><img src="{{ p.img }}" alt="{{ p.name }}" style="object-fit: {{ p.fit }}; background: #fff; object-position: {{ p.pos }}; transform: scale({{ p.scale }}); transform-origin: {{ p.origin }}"></span></span>
+<span style="font-family: 'Cormorant Garamond', serif; font-weight: 500; font-size: 23px; margin-top: 10px">{{ p.name }}</span>
+<span style="font-size: 14px">{{ p.price }}</span>
+</button>
+</sc-for>
+</div>
+</section>
+</main>
+</sc-if>
+
+<sc-if value="{{ isSet }}" hint-placeholder-val="{{ false }}">
+<main style="max-width: 1100px; margin: 0 auto; padding: 24px clamp(16px, 4vw, 40px) 72px">
+<h1 style="margin: 0 0 8px; font-family: 'Cormorant Garamond', serif; font-weight: 500; font-size: clamp(38px, 4.5vw, 56px)">Соберите сет</h1>
+<p style="margin: 0 0 28px; color: #574E46; line-height: 1.7">До трёх украшений вместе: посмотрите, как они сочетаются и сколько стоят.</p>
+<div class="grid" style="grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px">
+<sc-for list="{{ slots }}" as="p" hint-placeholder-count="3">
+<div style="display: flex; flex-direction: column; gap: 6px">
+<div class="shot"><sc-if value="{{ p.filled }}"><img src="{{ p.img }}" alt="{{ p.name }}" style="object-fit: {{ p.fit }}; background: #fff; object-position: {{ p.pos }}; transform: scale({{ p.scale }}); transform-origin: {{ p.origin }}"></sc-if></div>
+<span style="font-size: 14px">{{ p.name }}</span>
+<sc-if value="{{ p.filled }}"><button onClick="{{ p.remove }}" style="align-self: flex-start; min-height: 44px; padding: 0; background: none; border: 0; font-size: 14px; color: #17120F; text-decoration: underline">Убрать</button></sc-if>
+</div>
+</sc-for>
+</div>
+<div style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px; padding: 24px 0; margin: 16px 0 24px; border-top: 1px solid #D9D1C6; border-bottom: 1px solid #D9D1C6">
+<div aria-live="polite"><div style="font-size: 26px; font-weight: 600">{{ setTotal }}</div><div style="font-size: 14px; color: #6E6862">или от {{ setMonth }}/мес</div></div>
+<sc-if value="{{ hasSet }}"><button onClick="{{ orderSet }}" style="min-height: 52px; padding: 0 28px; background: #1C1B1A; color: #F8F5F0; border: 0; border-radius: 2px; font-size: 15px">Оформить сет</button></sc-if>
+</div>
+<h2 style="margin: 0 0 16px; font-size: 14px; font-weight: 500; color: #6B625A">Нажмите, чтобы добавить или убрать</h2>
+<div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(130px, 1fr)); gap: 12px">
+<sc-for list="{{ picker }}" as="p" hint-placeholder-count="8">
+<button class="tile" onClick="{{ p.toggle }}" aria-pressed="{{ p.on }}" style="gap: 6px; border-bottom: 2px solid {{ p.line }}; padding-bottom: 8px">
+<span class="shot"><img src="{{ p.img }}" alt="" style="object-fit: {{ p.fit }}; background: #fff; object-position: {{ p.pos }}; transform: scale({{ p.scale }}); transform-origin: {{ p.origin }}"></span>
+<span style="font-size: 13px">{{ p.name }}</span>
+</button>
+</sc-for>
+</div>
+</main>
+</sc-if>
+
+<sc-if value="{{ isOrder }}" hint-placeholder-val="{{ false }}">
+<main style="max-width: 640px; margin: 0 auto; padding: 24px clamp(20px, 4vw, 40px) 72px; display: flex; flex-direction: column; gap: 24px">
+<sc-if value="{{ notDone }}">
+<h1 style="margin: 0; font-family: 'Cormorant Garamond', serif; font-weight: 500; font-size: clamp(36px, 4.5vw, 52px)">Оформление</h1>
+<div style="border-top: 1px solid #D9D1C6">
+<sc-for list="{{ orderItems }}" as="p" hint-placeholder-count="1">
+<div style="display: flex; justify-content: space-between; gap: 16px; padding: 14px 0; border-bottom: 1px solid #D9D1C6"><span>{{ p.name }}</span><span style="white-space: nowrap">{{ p.price }}</span></div>
+</sc-for>
+<div style="display: flex; justify-content: space-between; gap: 16px; padding: 14px 0; font-weight: 600; font-size: 20px"><span>Итого</span><span>{{ orderTotal }}</span></div>
+</div>
+<div style="display: flex; flex-direction: column; gap: 10px"><strong style="font-size: 14px">Город</strong><div style="display: flex; flex-wrap: wrap; gap: 8px">
+<sc-for list="{{ cities }}" as="b" hint-placeholder-count="3"><button onClick="{{ b.pick }}" aria-pressed="{{ b.on }}" style="min-height: 44px; padding: 0 16px; border-radius: 24px; border: 1px solid {{ b.border }}; background: {{ b.bg }}; color: {{ b.fg }}">{{ b.label }}</button></sc-for>
+</div>
+<sc-if value="{{ canTry }}"><button onClick="{{ toggleTry }}" aria-pressed="{{ tryOn }}" style="align-self: flex-start; min-height: 44px; padding: 0; background: none; border: 0; font-size: 14px; color: #17120F">{{ tryLabel }}</button></sc-if>
+<sc-if value="{{ noTry }}"><span style="font-size: 13px; color: #6E6862">Примерка при курьере доступна в Астане и Алматы.</span></sc-if>
+</div>
+<div style="display: flex; flex-direction: column; gap: 10px"><strong style="font-size: 14px">Как оплатить</strong><div style="display: flex; flex-wrap: wrap; gap: 8px">
+<sc-for list="{{ banks }}" as="b" hint-placeholder-count="4"><button onClick="{{ b.pick }}" aria-pressed="{{ b.on }}" style="min-height: 44px; padding: 0 16px; border-radius: 24px; border: 1px solid {{ b.border }}; background: {{ b.bg }}; color: {{ b.fg }}">{{ b.label }}</button></sc-for>
+</div></div>
+<button onClick="{{ confirm }}" style="min-height: 52px; padding: 0 28px; background: #1C1B1A; color: #F8F5F0; border: 0; border-radius: 2px; font-size: 15px">Подтвердить заказ (демо)</button>
+<span style="font-size: 13px; color: #6E6862">Это прототип: оплата не проводится, заказ никуда не отправляется.</span>
+</sc-if>
+<sc-if value="{{ done }}">
+<h1 style="margin: 0; font-family: 'Cormorant Garamond', serif; font-weight: 500; font-size: clamp(36px, 4.5vw, 52px)">Демо-заказ оформлен</h1>
+<p style="margin: 0; line-height: 1.7; color: #574E46">{{ summary }}</p>
+<ol style="margin: 0; padding: 0 0 0 20px; display: flex; flex-direction: column; gap: 14px; line-height: 1.6">
+<li><strong>Заказ принят</strong></li>
+<li>Проверка ювелиром и упаковка</li>
+<li>Застрахованная доставка{{ tryNote }}</li>
+<li>Оплата продавцу через 48–72 часа после получения</li>
+</ol>
+<button onClick="{{ goCatalog }}" style="align-self: flex-start; min-height: 52px; padding: 0 28px; background: transparent; color: #1C1B1A; border: 1px solid #1C1B1A; border-radius: 2px; font-size: 15px">Вернуться в каталог</button>
+</sc-if>
+</main>
+</sc-if>
+
+<sc-if value="{{ calOpen }}" hint-placeholder-val="{{ false }}">
+<div role="dialog" aria-modal="true" aria-label="Калибратор размера кольца" style="position: fixed; inset: 0; z-index: 10; overflow: auto; background: #F8F5F0; padding: 12px 8px 32px">
+<div style="display: flex; flex-direction: column; align-items: center; gap: 16px; text-align: center">
+<button onClick="{{ closeCal }}" style="align-self: flex-end; min-width: 44px; min-height: 44px; background: none; border: 0; font-size: 14px; color: #6E6862">Закрыть ✕</button>
+
+<sc-if value="{{ calStep1 }}" hint-placeholder-val="{{ true }}">
+<span style="font-size: 12px; color: #7A6244">Шаг 1 из 2</span>
+<h2 style="margin: 0; font-family: 'Cormorant Garamond', serif; font-weight: 500; font-size: 30px">Приложите банковскую карту</h2>
+<p style="margin: 0; max-width: 340px; font-size: 14px; line-height: 1.6; color: #6E6862">Положите любую карту на экран вертикально и двигайте ползунок, пока рамка не совпадёт с её краями.</p>
+<label style="display: flex; flex-direction: column; gap: 4px; width: min(100%, 340px); font-size: 13px">Ширина рамки
+<input type="range" min="150" max="370" step="1" value="{{ cardW }}" onChange="{{ setCard }}" style="height: 44px; accent-color: #1C1B1A">
+</label>
+<button onClick="{{ toStep2 }}" style="min-height: 48px; padding: 0 32px; background: #1C1B1A; color: #F8F5F0; border: 0; border-radius: 2px">Карта совпала</button>
+<div aria-hidden="true" style="flex: none; box-sizing: border-box; width: {{ cardWpx }}; height: {{ cardHpx }}; border: 2px solid #8C6F48; border-radius: 12px; background: #FFFFFF"></div>
+</sc-if>
+
+<sc-if value="{{ calStep2 }}" hint-placeholder-val="{{ false }}">
+<span style="font-size: 12px; color: #7A6244">Шаг 2 из 2</span>
+<h2 style="margin: 0; font-family: 'Cormorant Garamond', serif; font-weight: 500; font-size: 30px">Положите кольцо на круг</h2>
+<p style="margin: 0; max-width: 340px; font-size: 14px; line-height: 1.6; color: #6E6862">Подберите круг так, чтобы он точно заполнил кольцо изнутри.</p>
+<div style="display: flex; align-items: center; justify-content: center; height: 180px">
+<div aria-hidden="true" style="border-radius: 50%; background: #8C6F48; width: {{ ringPx }}; height: {{ ringPx }}"></div>
+</div>
+<div aria-live="polite" style="font-size: 22px; font-weight: 600">Размер {{ calLabel }}</div>
+<label style="display: flex; flex-direction: column; gap: 4px; width: min(100%, 340px); font-size: 13px">Диаметр круга
+<input type="range" min="14" max="22" step="0.5" value="{{ calSize }}" onChange="{{ setRing }}" style="height: 44px; accent-color: #1C1B1A">
+</label>
+<div style="display: flex; flex-wrap: wrap; justify-content: center; gap: 10px">
+<button onClick="{{ toStep1 }}" style="min-height: 48px; padding: 0 24px; background: transparent; border: 1px solid #1C1B1A; border-radius: 2px; color: #1C1B1A">Назад</button>
+<button onClick="{{ useSize }}" style="min-height: 48px; padding: 0 24px; background: #1C1B1A; color: #F8F5F0; border: 0; border-radius: 2px">Выбрать этот размер</button>
+</div>
+<p style="margin: 0; max-width: 340px; font-size: 12px; line-height: 1.6; color: #6E6862">Результат приблизительный. Не меняйте масштаб страницы между шагами. Для широких колец может понадобиться размер чуть больше.</p>
+</sc-if>
+</div>
+</div>
+</sc-if>
+
+<footer style="border-top: 1px solid #EAE4DC; padding: 28px clamp(20px, 5vw, 72px); font-size: 12px; color: #6E6862">Демонстрационный сайт: заказы не принимаются, товары, названия и цены вымышленные. Фото: Unsplash.</footer>
+</div></template>
+<script src="app.js"></script>
+</body>
+</html>
