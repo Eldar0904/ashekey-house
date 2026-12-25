@@ -6,7 +6,8 @@
 <meta name="robots" content="noindex, nofollow">
 <meta name="theme-color" content="#F8F5F0">
 <title>Ashekey House — демо</title>
-<link rel="icon" href="data:,">
+<link rel="icon" type="image/svg+xml" href="img/icon.svg">
+<link rel="apple-touch-icon" href="img/icon-180.png">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600&family=Manrope:wght@400;500;600&display=swap">
 <style>
@@ -32,7 +33,7 @@ button:focus-visible,a:focus-visible{outline:2px solid #A68A64;outline-offset:3p
 
 html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
 .bar{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:8px;padding:6px 12px;position:sticky;top:0;z-index:5;background:#F8F5F0}
-.bar .mark{font-size:18px!important;letter-spacing:.12em!important}.bar .side{font-size:13px!important}
+.bar .mark img{width:172px!important}.bar .side{font-size:13px!important}
 .hero{display:grid;grid-template-columns:minmax(0,1fr);color:#F6F0E8}
 .hero img{width:100%;aspect-ratio:4/5;max-height:70svh;object-fit:cover;display:block;touch-action:pan-y}
 .hero-text{padding:28px 20px 36px;gap:18px}.hero-text h1{font-size:40px!important}
@@ -44,7 +45,7 @@ html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
 .look{grid-template-columns:minmax(0,1fr)}.look-thumb{width:96px;height:96px}
 #collections{scroll-margin-top:60px}
 @media (min-width:761px){
-.bar{gap:16px;padding:14px clamp(20px,4vw,56px)}.bar .mark{font-size:26px!important;letter-spacing:.24em!important}.bar .side{font-size:14px!important}
+.bar{gap:16px;padding:14px clamp(20px,4vw,56px)}.bar .mark img{width:240px!important}.bar .side{font-size:14px!important}
 .hero{grid-template-columns:minmax(0,1.65fr) minmax(0,1fr)}.hero img{height:680px;aspect-ratio:auto;max-height:none}
 .hero-text{padding:48px clamp(20px,3vw,56px);gap:28px}.hero-text h1{font-size:clamp(44px,4.5vw,72px)!important}
 .trio{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;overflow:visible}
@@ -62,7 +63,7 @@ html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
 
 <header class="bar">
 <button class="side" onClick="{{ goCatalog }}" style="justify-self: start; min-height: 44px; padding: 0; background: none; border: 0; font-size: 14px; color: #17120F">Каталог</button>
-<button class="mark" onClick="{{ goHome }}" style="background: none; border: 0; padding: 0; min-height: 48px; font-family: 'Cormorant Garamond', serif; font-weight: 500; font-size: 26px; letter-spacing: .24em; color: #17120F; white-space: nowrap">ASHEKEY HOUSE</button>
+<button class="mark" onClick="{{ goHome }}" style="background: none; border: 0; padding: 0; min-height: 48px; line-height: 0"><img src="img/logo.svg" alt="Ashekey House" style="display: block; width: 240px; height: auto"></button>
 <button class="side" onClick="{{ goSet }}" style="justify-self: end; min-height: 44px; padding: 0; background: none; border: 0; font-size: 14px; color: #17120F">Мой сет · {{ setCount }}</button>
 </header>
 
