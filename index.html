@@ -23,6 +23,11 @@ button:focus-visible,a:focus-visible{outline:2px solid #A68A64;outline-offset:3p
 .card .zoom{display:block;width:100%;height:100%;transition:transform .3s ease-out}
 .card:hover .zoom{transform:scale(1.04)}
 .tile{display:flex;flex-direction:column;gap:12px;background:none;border:0;padding:0;text-align:left;color:#17120F}
+.look{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:clamp(24px,4vw,56px);align-items:center}
+.look-photo{display:block;width:100%;aspect-ratio:1;object-fit:cover}
+.look-row{display:flex;align-items:center;gap:16px;width:100%;padding:12px 0;background:none;border:0;border-bottom:1px solid #E3DCD2;text-align:left;color:#17120F}
+.look-thumb{display:block;flex:none;width:112px;height:112px;overflow:hidden;background:#fff}
+.look-thumb img{display:block;width:100%;height:100%;object-fit:cover}
 @media (prefers-reduced-motion:reduce){.card .zoom{transition:none}}
 
 html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
@@ -36,6 +41,7 @@ html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
 .grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px 10px}
 .card>span:nth-of-type(2){font-size:18px!important;line-height:1.2}
 .split,.pdp{display:grid;grid-template-columns:minmax(0,1fr)}
+.look{grid-template-columns:minmax(0,1fr)}.look-thumb{width:96px;height:96px}
 #collections{scroll-margin-top:60px}
 @media (min-width:761px){
 .bar{gap:16px;padding:14px clamp(20px,4vw,56px)}.bar .mark{font-size:26px!important;letter-spacing:.24em!important}.bar .side{font-size:14px!important}
@@ -44,6 +50,7 @@ html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
 .trio{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;overflow:visible}
 .cats{flex-wrap:wrap!important;justify-content:center!important;gap:4px 32px!important;margin-bottom:40px!important}
 .grid{grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:40px 16px}.card>span:nth-of-type(2){font-size:23px!important}
+.look{grid-template-columns:minmax(0,1.15fr) minmax(0,1fr)}.look-thumb{width:112px;height:112px}
 .split{grid-template-columns:repeat(2,minmax(0,1fr))}.pdp{grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:clamp(24px,4vw,64px);align-items:start}
 }
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
@@ -89,6 +96,28 @@ html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
 <span style="font-family: 'Cormorant Garamond', serif; font-weight: 500; font-size: 28px">{{ l.title }}</span>
 </button>
 </sc-for>
+</div>
+</section>
+
+<section aria-label="Образ целиком" style="max-width: 1320px; margin: 0 auto; padding: 72px clamp(16px, 4vw, 40px) 0">
+<h2 style="margin: 0 0 8px; font-family: 'Cormorant Garamond', serif; font-weight: 500; font-size: clamp(32px, 3.5vw, 44px)">Образ целиком</h2>
+<p style="margin: 0 0 24px; color: #574E46; line-height: 1.6">Подвеска и два кольца на одном фото.</p>
+<div class="look">
+<img class="look-photo" src="img/k_look.jpg" alt="Две руки с кольцами и подвеска на белой кофте">
+<div>
+<sc-for list="{{ lookItems }}" as="k" hint-placeholder-count="3">
+<button class="look-row" onClick="{{ k.open }}">
+<span class="look-thumb"><img src="{{ k.thumb }}" alt="" style="object-position: {{ k.pos }}; transform: scale({{ k.scale }}); transform-origin: {{ k.origin }}"></span>
+<span style="display: flex; flex-direction: column; gap: 4px; min-width: 0">
+<span style="font-size: 12px; color: #6E6862">{{ k.letter }}</span>
+<span style="font-family: 'Cormorant Garamond', serif; font-weight: 500; font-size: 22px; line-height: 1.15">{{ k.name }}</span>
+<span style="font-size: 14px">{{ k.price }}</span>
+</span>
+</button>
+</sc-for>
+<div style="display: flex; justify-content: space-between; align-items: baseline; gap: 12px; padding: 20px 0 14px"><span style="color: #574E46">Весь образ</span><span style="font-size: 22px; font-weight: 600">{{ lookTotal }}</span></div>
+<button onClick="{{ takeLook }}" style="width: 100%; min-height: 52px; background: #1C1B1A; color: #F8F5F0; border: 0; border-radius: 2px; font-size: 14px">Собрать этот сет</button>
+</div>
 </div>
 </section>
 

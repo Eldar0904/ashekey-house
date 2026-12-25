@@ -23,9 +23,12 @@ class Component extends DCLogic {
       { id: 'item8', cat: 'chain', name: 'Подвеска «Тұмар»', maker: 'Мастерская Б', metal: 'демо-изделие', ring: false, img: 'img/p_pendant.jpg', pos: '50% 50%', origin: '50% 50%', scale: 1, fit: 'cover', sum: 132000 },
       { id: 'item4', cat: 'ear', name: 'Серьги «Өрім»', maker: 'Мастерская А', metal: 'демо-изделие', ring: false, img: 'img/p_hoops.jpg', pos: '50% 50%', origin: '50% 50%', scale: 1, fit: 'cover', sum: 58000 },
       { id: 'item2', cat: 'ear', name: 'Серьги «Шық»', maker: 'Мастерская Б', metal: 'демо-изделие', ring: false, img: 'img/p_studs.jpg', pos: '50% 50%', origin: '50% 50%', scale: 1, fit: 'cover', sum: 185000 },
-      { id: 'item7', cat: 'ring', name: 'Кольцо «Мөр»', maker: 'Мастерская А', metal: 'демо-изделие', ring: true, img: 'img/p_signet.jpg', pos: '72% 50%', origin: '72% 50%', scale: 1, fit: 'cover', sum: 74000 },
+      { id: 'item7', cat: 'ring', name: 'Кольцо «Мөр»', maker: 'Мастерская А', metal: 'демо-изделие', ring: true, img: 'img/p_signet.jpg', pos: '50% 50%', origin: '50% 50%', scale: 1, fit: 'cover', sum: 74000 },
       { id: 'item3', cat: 'brace', name: 'Браслет «Бұрым»', maker: 'Мастерская Б', metal: 'демо-изделие', ring: false, img: 'img/p_chain.jpg', pos: '50% 50%', origin: '50% 50%', scale: 1, fit: 'cover', sum: 165000 },
       { id: 'item6', cat: 'chain', name: 'Подвеска «Ай»', maker: 'Мастерская А', metal: 'демо-изделие', ring: false, img: 'img/p_moon.jpg', pos: '50% 50%', origin: '50% 50%', scale: 1, fit: 'cover', sum: 210000 },
+      { id: 'look1', cat: 'chain', name: 'Подвеска «Нүкте»', maker: 'Мастерская А', metal: 'демо-изделие', ring: false, img: 'img/k_pendant.jpg', pos: '50% 50%', origin: '50% 50%', scale: 1, fit: 'cover', sum: 64000 },
+      { id: 'look2', cat: 'ring', name: 'Кольцо «Жұлдыз»', maker: 'Мастерская А', metal: 'демо-изделие', ring: true, img: 'img/k_ring.jpg', pos: '50% 50%', origin: '50% 50%', scale: 1, fit: 'cover', sum: 89000 },
+      { id: 'look3', cat: 'ring', name: 'Кольцо «Тал»', maker: 'Мастерская А', metal: 'демо-изделие', ring: true, img: 'img/k_band.jpg', pos: '50% 50%', origin: '50% 50%', scale: 1, fit: 'cover', sum: 52000 },
       { id: 'item1', cat: 'ring', name: 'Кольцо «Көк тас»', maker: 'Мастерская Б', metal: 'демо-изделие', ring: true, img: 'img/p_blue.jpg', pos: '50% 50%', origin: '50% 50%', scale: 1, fit: 'cover', sum: 420000 },
       { id: 'item5', cat: 'ear', name: 'Серьги «Ақ гүл»', maker: 'Мастерская А', metal: 'демо-изделие', ring: false, img: 'img/p_white.jpg', pos: '50% 50%', origin: '50% 50%', scale: 1, fit: 'cover', sum: 96000 }
     ];
@@ -44,8 +47,7 @@ class Component extends DCLogic {
     const slides = [
       { img: 'img/h_hands.jpg', alt: 'Руки с кольцами, тёмный свитер', pos: '50% 50%', bg: '#1F1D1B' },
       { img: 'img/h_scarf.jpg', alt: 'Девушка в светлом платке с крупной серьгой', pos: '50% 35%', bg: '#1B2233' },
-      { img: 'img/h_ring.jpg', alt: 'Золотое кольцо на светлой ткани', pos: '50% 50%', bg: '#4A3526' },
-      { img: 'img/h_sleeve.jpg', alt: 'Кольцо и подвеска, белая кофта', pos: '50% 55%', bg: '#3B2C22' }
+      { img: 'img/h_ring.jpg', alt: 'Золотое кольцо на светлой ткани', pos: '50% 50%', bg: '#4A3526' }
     ];
     const at = ((s.hero % slides.length) + slides.length) % slides.length;
     const chip = (on) => ({ on, bg: on ? '#1C1B1A' : '#FFFFFF', fg: on ? '#F8F5F0' : '#1C1B1A', border: on ? '#1C1B1A' : '#EAE4DC' });
@@ -76,6 +78,13 @@ class Component extends DCLogic {
       summary: money(total(orderIds)) + ', ' + s.city + ', ' + s.bank + '. Оплата не проводилась, заказ никуда не отправлен.',
       tryNote: canTry && s.tryOn ? ' с примеркой 10 минут' : '',
       wrap: s.wrap, wrapLabel: (s.wrap ? '☑' : '☐') + ' Подарочная упаковка', toggleWrap: () => this.setState({ wrap: !s.wrap }),
+      lookItems: ['look1', 'look2', 'look3'].map((id, n) => {
+        const p = items.find((x) => x.id === id);
+        return { letter: 'ABC'[n], name: p.name, price: money(p.sum), thumb: p.img, pos: p.pos, scale: p.scale, origin: p.origin,
+          open: () => { this.setState({ screen: 'product', id: p.id, view: 'full', hinting: false }); } };
+      }),
+      lookTotal: money(items.filter((x) => ['look1', 'look2', 'look3'].includes(x.id)).reduce((t, x) => t + x.sum, 0)),
+      takeLook: () => this.setState({ picks: 'look1,look2,look3', screen: 'set' }),
       cats, slide: slides[at],
       prevSlide: () => this.goSlide(at - 1), nextSlide: () => this.goSlide(at + 1),
       holdOn: () => { this.held = true; }, holdOff: () => { this.held = false; },
